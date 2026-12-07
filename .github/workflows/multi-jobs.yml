@@ -25,10 +25,8 @@ jobs:
         needs: [run-shell-commands, parallel-job-macos]
         steps:
             - name: echo a string
-              shell: pwsh
               run: Write-Output "Hello World"
             - name: Multiline Command
-              shell: pwsh
               run: |
                 python --version
                 Write-Output "this is python"
