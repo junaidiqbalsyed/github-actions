@@ -1,0 +1,34 @@
+name: multi-jobs
+on: [push]
+
+jobs:
+    run-shell-commands:
+        runs-on: ubuntu-latest
+        steps:
+            - name: echo a string
+              run: echo "Hello World"
+            - name: Multiline Command
+              run: |
+                python3 --version
+                echo "this is python"
+    parallel-job-macos:
+        runs-on: macos-latest
+        steps:
+            - name: echo a string
+              run: echo "Hello World"
+            - name: Multiline Command
+              run: |
+                python3 --version
+                echo "this is python"
+    depends-job:
+        runs-on: windows-latest
+        needs: [run-shell-commands, parallel-job-macos]
+        steps:
+            - name: echo a string
+              shell: pwsh
+              run: Write-Output "Hello World"
+            - name: Multiline Command
+              shell: pwsh
+              run: |
+                python --version
+                Write-Output "this is python"
