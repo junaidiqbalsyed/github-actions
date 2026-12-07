@@ -11,12 +11,3 @@ jobs:
               run: |
                 python3 --version
                 echo "this is python"
-    run-shell-command:
-        runs-on: ubuntu-latest
-        steps:
-            - name: echo a string
-              run: echo "Hello World"
-            - name: Multiline Command
-              run: |
-                python3 --version
-                echo "this is python"
